@@ -6,3 +6,4 @@ self.__start_service = self._node.create_client(
             srv_name="/servo_node/start_servo",
             callback_group=callback_group,
         )
+ros2 service call /servo_node/start_servo std_srvs/srv/Trigger {}
