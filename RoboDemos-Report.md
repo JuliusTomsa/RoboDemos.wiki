@@ -9,7 +9,7 @@ The graphical tool [Rviz2](https://github.com/ros2/rviz) was used to display the
 ### Pynput and Sshkeyboard
 To be able to control the visualization we used the [Pynput](https://pynput.readthedocs.io/en/latest/keyboard.html) library to monitor the keyboard inputs under Linux (Ubuntu 22.04). To control the keyboard under WSL2 (Windows 10) we introduced the [Sshkeyboard](https://sshkeyboard.readthedocs.io/en/latest/#) library.
 ### Pinocchio and MeshCat
-To create our own visualization we used the [MeshCat Visualizer](https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/md_doc_b-examples_display_b-meshcat-viewer.html) from the [Pinocchio](https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/) library and [MeshCat](https://github.com/rdeits/meshcat) library. This allowed us to build our robot model from URDF files, create axes for the robot joints and compute forward kinematics updating their positions.
+To create [our own visualization](https://github.com/JuliusTomsa/RoboDemos/tree/4cee762578d5a30a120e1a01abfa5ce688b7d5e6/ROS2_packages/meshcat_visualizer) we used the [MeshCat Visualizer](https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/md_doc_b-examples_display_b-meshcat-viewer.html) from the [Pinocchio](https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/) library and [MeshCat](https://github.com/rdeits/meshcat) library. This allowed us to build our robot model from URDF files, create axes for the robot joints and compute forward kinematics updating their positions.
 ## Architecture overview:
 ![Node Diagram](https://github.com/JuliusTomsa/RoboDemos/blob/32f5eb28507434fc14268c9c3561924670eb6935/docs/ROS2_Teleop_diagram.png)
 ### Panda2 MoveIt Config
