@@ -28,10 +28,10 @@ A ROS2 launch file was included to enable the launch of several ROS2 nodes at on
 ## Conclusion
 To conclude the implementation of a ROS2 Teleop controlling the visualization of Panda robot from Franka Emika was a success. The Demo achieves to control such visualization using keyboard or controller input. We have overcome the initial problem of Pynput library not working under WSL2 by introducing a optional launch configuration implementing sshkeyboard library. Opposed to initial attempts to generate the robot position from velocity commands for the end effector we included MoveIt2 Servo which generates the Panda robot positions by using fake controllers. The creation of our visualizer using Meshcat Visualizer from Pinocchio library was a success. The visualizer has some limitations regarding the precise position of displayed Panda robot joint axes. There have been a few issues with callbacks controlling keyboard and controller input and how they are executed concurrently. They were resolved by creating conditions for when and how the callback functions are activated. This removed the issue and enabled the flawless execution of multiple possible launch configurations.
 ## Links:
--https://pynput.readthedocs.io/en/latest/keyboard.html
--https://www.franka.de/
--https://moveit.picknik.ai/main/index.html
--https://moveit.ros.org/moveit/ros2/servo/jog/2020/09/09/moveit2-servo.html
--https://sshkeyboard.readthedocs.io/en/latest/#
--https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/
--https://github.com/rdeits/meshcat
+* https://pynput.readthedocs.io/en/latest/keyboard.html
+* https://www.franka.de/
+* https://moveit.picknik.ai/main/index.html
+* https://moveit.ros.org/moveit/ros2/servo/jog/2020/09/09/moveit2-servo.html
+* https://sshkeyboard.readthedocs.io/en/latest/#
+* https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/
+* https://github.com/rdeits/meshcat
