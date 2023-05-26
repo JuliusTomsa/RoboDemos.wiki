@@ -2,20 +2,20 @@
 ## Introduction
 Our main goal was to use [ROS 2 Humble](https://docs.ros.org/en/humble/index.html) and Python to control [Franka Emika](https://www.franka.de/) Panda robot in a software enviroment by using simple teleoperation (keyboard or game controller inputs) and to create our own visualization displaying the generated data. We used software enviroment for our Demo due to issues concerning running [MoveIt2 Servo](https://moveit.ros.org/moveit/ros2/servo/jog/2020/09/09/moveit2-servo.html) on real Panda robot.
 ## Software used
-### [MoveIt2](https://moveit.picknik.ai/main/index.html)
+### MoveIt2
 We used [MoveIt2](https://moveit.picknik.ai/main/index.html) robotic manipulation platform for ROS 2. [MoveIt2 Servo](https://moveit.ros.org/moveit/ros2/servo/jog/2020/09/09/moveit2-servo.html) enabled us to stream end effector velocity commands in real time to our robot visualization and execute them using fake Panda robot controllers.
-### [Rviz2](https://github.com/ros2/rviz)
+### Rviz2
 The graphical tool [Rviz2](https://github.com/ros2/rviz) was used to display the Panda robot using [MoveIt2 Servo](https://moveit.ros.org/moveit/ros2/servo/jog/2020/09/09/moveit2-servo.html) control.
-### [Pynput](https://pynput.readthedocs.io/en/latest/keyboard.html) and [Sshkeyboard](https://sshkeyboard.readthedocs.io/en/latest/#)
-To be able to control the visualization we used the [pynput](https://pynput.readthedocs.io/en/latest/keyboard.html) library to monitor the keyboard inputs under Linux Ubuntu 22.04. To control the keyboard under WSL2 Windows 10 we introduced the [sshkeyboard](https://sshkeyboard.readthedocs.io/en/latest/#) library.
-### [Pinocchio](https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/) and [MeshCat](https://github.com/rdeits/meshcat)
+### Pynput and Sshkeyboard
+To be able to control the visualization we used the [pynput](https://pynput.readthedocs.io/en/latest/keyboard.html) library to monitor the keyboard inputs under Linux (Ubuntu 22.04). To control the keyboard under WSL2 (Windows 10) we introduced the [sshkeyboard](https://sshkeyboard.readthedocs.io/en/latest/#) library.
+### Pinocchio and MeshCat
 To create our own visualization we used the [MeshCat Visualizer](https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/md_doc_b-examples_display_b-meshcat-viewer.html) from the [Pinocchio](https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/) library and [MeshCat](https://github.com/rdeits/meshcat) library. This allowed us to build our robot model from URDF files, create axes for the robot joints and compute forward kinematics updating their positions.
 ## Architecture overview:
 ![Node Diagram](https://github.com/JuliusTomsa/RoboDemos/blob/32f5eb28507434fc14268c9c3561924670eb6935/docs/ROS2_Teleop_diagram.png)
 ### Panda2 MoveIt Config
-This launch configuration initializes the MoveIt2 Servo including a Rviz2 visualization. When receiving velocity commands for the end effector this configuration executes them using fake Panda robot controllers. The velocity commands are sent in "TwistStamped" message and include linear and angular velocities for the end effector. The configuration further publishes "JointState" message which from which other nodes can read the current robot position.
+This launch configuration initializes the [MoveIt2 Servo](https://moveit.ros.org/moveit/ros2/servo/jog/2020/09/09/moveit2-servo.html) including a [Rviz2](https://github.com/ros2/rviz) visualization. When receiving velocity commands for the end effector this configuration executes them using fake Panda robot controllers. The velocity commands are sent in "TwistStamped" message and include linear and angular velocities for the end effector. The configuration further publishes "JointState" message which from which other nodes can read the current robot position.
 ### ROS 2 Joy
-This ROS 2 package is used to interface a generic Linux controller. The node publishes a "Joy" message including the current state of all controller buttons and joysticks.
+The [ROS 2 Joy](https://github.com/ros-drivers/joystick_drivers/tree/main/joy) package is used to interface a generic Linux controller. The node publishes a "Joy" message including the current state of all controller buttons and joysticks.
 ### Keyboard Control
 This node is responsible for reading user keyboard inputs and publishing "KeyboardState" message containing the current keyboard state. Depending on launch options the according library for monitoring keyboard inputs is used.
 ### ROS 2 Teleop
