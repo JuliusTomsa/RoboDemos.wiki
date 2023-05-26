@@ -1,6 +1,6 @@
 # ROS2 Teleop and MeshCat Visualizer
 ## Introduction
-Our main goal wa to use ROS2 Humble to control Franka Emika Panda robot in a software enviroment by using simple teleoperation (keyboard or game controller inputs) and to create our own visualization displaying the generated data. We used software enviroment for our Demo due to issues concerning running MoveIt2 Servo on real Panda robot.
+Our main goal was to use ROS2 Humble and python to control Franka Emika Panda robot in a software enviroment by using simple teleoperation (keyboard or game controller inputs) and to create our own visualization displaying the generated data. We used software enviroment for our Demo due to issues concerning running MoveIt2 Servo on real Panda robot.
 ## Software used
 ### MoveIt2
 We used MoveIt2 robotic manipulation platform for ROS2. MoveIt Servo enabled us to stream end effector velocity commands in real time to our robot visualization and execute them using fake Panda robot controllers.
