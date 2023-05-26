@@ -5,7 +5,7 @@ Our main goal wa to use ROS2 Humble to control Franka Emika Panda robot in a sof
 ### MoveIt2
 We used MoveIt2 robotic manipulation platform for ROS2. MoveIt Servo enabled us to stream end effector velocity commands in real time to our robot visualization and execute them using fake Panda robot controllers.
 ### Rviz2
-The graphical tool Rviz2 was used to display the Panda robot in an isolated environment using MoveIt2.
+The graphical tool Rviz2 was used to display the Panda robot using MoveIt2 Servo control.
 ### Pynput and sshkeyboard
 To be able to control the visualization we used the Pynput library to monitor the keyboard inputs under Linux. To control the keyboard under WSL2 we introduced the sshkeyboard library.
 ### Pinocchio and MeshCat
