@@ -10,7 +10,7 @@ The graphical tool Rviz2 was used to display the Panda robot using MoveIt2 Servo
 To be able to control the visualization we used the Pynput library to monitor the keyboard inputs under Linux. To control the keyboard under WSL2 we introduced the sshkeyboard library.
 ### Pinocchio and MeshCat
 To create our own visualization we used the MeshCat Visualizer from the Pinocchio library and MeshCat library. This allowed us to build our robot model from URDF files, create axes for the robot joints and compute forward kinematics updating their positions.
-## Included ROS2 Nodes:
+## Architecture overview:
 ![Node Diagram](https://github.com/JuliusTomsa/RoboDemos/blob/32f5eb28507434fc14268c9c3561924670eb6935/docs/ROS2_Teleop_diagram.png)
 ### Panda2 MoveIt Config
 This launch configuration initializes the MoveIt2 Servo including a Rviz2 visualization. When receiving velocity commands for the end effector this configuration executes them using fake Panda robot controllers. The velocity commands are sent in "TwistStamped" message and include linear and angular velocities for the end effector. The configuration further publishes "JointState" message which from which other nodes can read the current robot position.
